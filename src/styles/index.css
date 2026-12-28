@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+/*
+ * Дизайн-система leevenq school
+ * ─────────────────────────────
+ * Настроение: тихое ателье при дневном свете. Тёплый нюд, тонкие линии,
+ * много воздуха. Декоративный мотив — пунктирная «строчка» и деления
+ * портновского сантиметра, без мультяшных иллюстраций.
+ */
+
+@theme {
+  /* Палитра бренда */
+  --color-ivory: #f8f1ef;
+  --color-blush: #eedbdd;
+  --color-rose: #d9bfc0;
+  --color-sand: #c5aa9d;
+  --color-cocoa: #554749;
+  /* Производные оттенки (для текста и состояний; контраст ≥ 4.5:1 на светлом) */
+  --color-cocoa-soft: #6b5b5d;
+  --color-cocoa-deep: #43383a;
+  --color-ivory-deep: #f3e8e5;
+  --color-line: rgb(85 71 73 / 0.14);
+
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans:
+    'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(85 71 73 / 0.04), 0 18px 40px -22px rgb(85 71 73 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(85 71 73 / 0.05), 0 28px 60px -30px rgb(85 71 73 / 0.38);
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.9s var(--ease-soft) both;
+  --animate-fade-in: fade-in 0.6s var(--ease-soft) both;
+  --animate-slow-zoom: slow-zoom 2.4s var(--ease-soft) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: only light;
+    scroll-behavior: smooth;
+    /* Высота прокрученной шапки: раздел встаёт ровно под ней. */
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-cocoa antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium tracking-[-0.01em] text-cocoa;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* У Cormorant по умолчанию «старостильные» цифры — для цен и времени
+     нужны ровные (lining). */
+  .font-serif,
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums proportional-nums;
+  }
+
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-cocoa-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cocoa);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Ширина контента и поля по бокам */
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Подзаголовок-«ярлычок» над заголовком секции: пунктирная строчка + текст */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.8rem] font-semibold tracking-[0.14em] text-cocoa-soft uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background-image: linear-gradient(90deg, currentColor 55%, transparent 0);
+    background-size: 6px 1px;
+    opacity: 0.8;
+  }
+
+  /* Пунктирная «строчка» — фирменный разделитель */
+  .stitch {
+    height: 1px;
+    background-image: linear-gradient(90deg, var(--color-sand) 50%, transparent 0);
+    background-size: 10px 1px;
+  }
+  .stitch-v {
+    width: 1px;
+    background-image: linear-gradient(180deg, var(--color-sand) 50%, transparent 0);
+    background-size: 1px 10px;
+  }
+
+  /* Деления портновского сантиметра */
+  .tape-ticks {
+    background-image:
+      linear-gradient(90deg, rgb(85 71 73 / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(85 71 73 / 0.18) 1px, transparent 1px);
+    background-size:
+      40px 10px,
+      8px 5px;
+    background-repeat: repeat-x;
+    background-position:
+      0 0,
+      0 0;
+  }
+
+  /* Лёгкая фактура бумаги/льна поверх фона — едва заметная */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.28 0 0 0 0 0.29 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Заглушка для фото: «ткань» в фирменных тонах */
+  .placeholder-weave {
+    background-color: var(--color-blush);
+    background-image:
+      radial-gradient(120% 90% at 20% 10%, rgb(255 255 255 / 0.65), transparent 55%),
+      radial-gradient(90% 80% at 90% 100%, rgb(197 170 157 / 0.45), transparent 60%),
+      repeating-linear-gradient(45deg, rgb(85 71 73 / 0.035) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-45deg, rgb(85 71 73 / 0.035) 0 1px, transparent 1px 7px);
+  }
+
+  /* Арка — форма окна старого ателье / ростового зеркала */
+  .arch {
+    border-radius: 999px 999px 24px 24px;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
