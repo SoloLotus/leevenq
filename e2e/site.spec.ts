@@ -140,7 +140,8 @@ test('decorative paper texture survives CSS inlining', async ({ page }) => {
 test('every photo on the page loads', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: /^Показать все фото/ }).click();
-  const images = page.locator('main img');
+  // Только видимые: часть фото на первом экране телефона намеренно скрыта.
+  const images = page.locator('main img:visible');
   await expect(images.first()).toBeVisible();
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
