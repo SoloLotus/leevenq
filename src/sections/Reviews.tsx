@@ -12,7 +12,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
  * так что в готовом HTML все отзывы открыты.
  */
 export function Reviews() {
-  const { title, lead, items } = site.reviews;
+  const { title, items } = site.reviews;
   const isClient = useIsClient();
   const [expanded, setExpanded] = useState(false);
   const collapsed = isClient && !expanded;
@@ -30,7 +30,7 @@ export function Reviews() {
       className="bg-ivory-deep py-24 max-sm:py-16 sm:py-32"
     >
       <div className="shell">
-        <SectionHeading id="reviews-title" eyebrow="Отзывы" title={title} lead={lead} />
+        <SectionHeading id="reviews-title" eyebrow="Отзывы" title={title} />
 
         <div
           id="reviews-list"

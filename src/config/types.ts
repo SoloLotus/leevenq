@@ -119,7 +119,6 @@ export interface SiteConfig {
   };
   reviews: {
     title: string;
-    lead: string;
     items: Review[];
   };
   faq: {
