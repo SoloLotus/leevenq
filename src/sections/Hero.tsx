@@ -51,7 +51,7 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="animate-fade-up text-[min(2.9rem,12.4vw)] leading-[1.02] [animation-delay:80ms] max-sm:order-2 max-sm:animate-none sm:text-6xl lg:text-[clamp(3rem,5.4vw,5.1rem)]"
+            className="animate-fade-up text-[min(2.9rem,12.4vw)] leading-[1.02] [animation-delay:80ms] max-sm:order-2 max-sm:animate-none sm:text-6xl lg:text-[clamp(3rem,5.2vw,4.6rem)]"
           >
             {head} <em className="font-normal italic">{tail}</em>
           </h1>
