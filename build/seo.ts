@@ -5,7 +5,6 @@
  */
 import type { Plugin } from 'vite';
 import { site } from '../src/config/site.ts';
-import { HERO_SIZES, srcSetFor } from '../src/lib/images.ts';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -120,22 +119,15 @@ export function buildHeadTags(): string {
 const CRITICAL_FONTS =
   /(manrope-cyrillic-wght-normal|cormorant-garamond-cyrillic-(500-normal|400-italic))[^/]*\.woff2$/;
 
-/** <link rel="preload"> для главного фото и шрифтов первого экрана. */
+/** <link rel="preload"> для шрифтов первого экрана. */
 export function buildPreloadTags(base: string, files: string[]): string {
-  const resolve = (path: string) => base + path.replace(/^\//, '');
-  const hero = srcSetFor(site.hero.image, 'avif', resolve);
-  const tags = files
+  return files
     .filter((file) => CRITICAL_FONTS.test(file))
     .map(
       (file) =>
         `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}${file}" />`,
-    );
-  if (hero) {
-    tags.unshift(
-      `<link rel="preload" as="image" type="image/avif" imagesrcset="${hero}" imagesizes="${HERO_SIZES}" fetchpriority="high" />`,
-    );
-  }
-  return tags.join('\n    ');
+    )
+    .join('\n    ');
 }
 
 /** Vite‑плагин: вставляет SEO‑теги и создаёт sitemap.xml / robots.txt. */

@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'light' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'light' | 'outlineLight' | 'ghost';
 type Size = 'md' | 'lg';
 
 interface BaseProps {
@@ -24,6 +24,7 @@ const variants: Record<Variant, string> = {
   secondary:
     'border border-cocoa/25 bg-transparent text-cocoa hover:border-cocoa/60 hover:bg-white/60',
   light: 'bg-ivory text-cocoa hover:bg-white',
+  outlineLight: 'border border-ivory/35 text-ivory hover:border-ivory/70 hover:bg-ivory/10',
   ghost: 'text-cocoa underline-offset-4 hover:underline',
 };
 
