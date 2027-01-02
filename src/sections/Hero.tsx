@@ -49,7 +49,7 @@ export function Hero() {
                     {[...works, ...works].map((work, i) => (
                       <div key={`${work.src}-${i}`} className="pb-3">
                         <SmartImage
-                          photo={{ ...work, alt: '' }}
+                          photo={work}
                           eager
                           sizes="(min-width: 1024px) 220px, 34vw"
                           placeholderLabel={work.caption}
