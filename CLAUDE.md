@@ -1,7 +1,7 @@
 # leevenq school
 
 One-page Russian website for a sewing school in Gudermes.
-Live: https://sololotus.github.io/leevenq/
+Live: https://leevenqschool.site/
 
 ## Commands
 
@@ -26,6 +26,6 @@ Live: https://sololotus.github.io/leevenq/
 
 ## Good to know
 
-- The site is built to a sub-folder (`/leevenq/`), so asset paths must go through the existing helpers.
+- The path prefix comes from the Pages settings at build time, so asset paths must go through the existing helpers.
 - `hideFromSearch` in `site.ts` controls the `noindex` tag.
 - A call button appears once `contacts.phoneDisplay` is set. Ask the owner whether the number takes calls first.
