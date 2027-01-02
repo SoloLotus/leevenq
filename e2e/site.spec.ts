@@ -72,6 +72,18 @@ test('gallery lightbox opens, navigates and closes', async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
+test('reviews stay compact until the button is pressed', async ({ page }) => {
+  const list = page.locator('#reviews-list');
+  const height = async () => (await list.boundingBox())!.height;
+  await list.scrollIntoViewIfNeeded();
+  expect(await height()).toBeLessThanOrEqual(417);
+  await page.getByRole('button', { name: /^Читать все отзывы/ }).click();
+  expect(await height()).toBeGreaterThan(800);
+  await page.getByRole('button', { name: 'Свернуть отзывы' }).click();
+  expect(await height()).toBeLessThanOrEqual(417);
+  await expect(page.locator('#reviews-title')).toBeInViewport();
+});
+
 test('enroll buttons and the contact card open WhatsApp with a ready message', async ({ page }) => {
   const links = [
     page.locator('#home').getByRole('link', { name: 'Записаться на обучение' }),
@@ -109,6 +121,9 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByText('Сколько стоит курс?')).toBeAttached();
     await expect(page.getByRole('heading', { name: 'Работы наших учениц' })).toBeVisible();
+    // Без JavaScript отзывы не свёрнуты: все читаются целиком.
+    await expect(page.locator('#reviews blockquote').last()).toBeVisible();
+    expect((await page.locator('#reviews-list').boundingBox())!.height).toBeGreaterThan(800);
   });
 });
 

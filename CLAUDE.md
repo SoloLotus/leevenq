@@ -19,6 +19,7 @@ Live: https://sololotus.github.io/leevenq/
 ## Rules for the content
 
 - Do not invent reviews, students, numbers or facts about the school.
+- Reviews are real messages copied exactly, typos included. Do not edit or add any without the owner.
 - No forms that only pretend to send. Sign-up goes to WhatsApp.
 - Do not publish photos where students can be recognised without consent.
 - Most visitors use phones. Keep the desktop layout as it is unless asked.
