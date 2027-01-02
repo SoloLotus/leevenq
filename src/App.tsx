@@ -6,6 +6,7 @@ import { About } from '@/sections/About';
 import { Course } from '@/sections/Course';
 import { Program } from '@/sections/Program';
 import { Gallery } from '@/sections/Gallery';
+import { Reviews } from '@/sections/Reviews';
 import { Faq } from '@/sections/Faq';
 import { Contact } from '@/sections/Contact';
 
@@ -25,6 +26,7 @@ export default function App() {
         <Course />
         <Program />
         <Gallery />
+        <Reviews />
         <Faq />
         <Contact />
       </main>

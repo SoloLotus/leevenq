@@ -14,7 +14,7 @@ export interface Photo {
   responsive?: boolean;
 }
 
-export type SectionId = 'home' | 'about' | 'program' | 'gallery' | 'contact';
+export type SectionId = 'home' | 'about' | 'program' | 'gallery' | 'reviews' | 'contact';
 
 export interface NavItem {
   id: SectionId;
@@ -40,6 +40,12 @@ export interface ProgramMonth {
 
 export interface GalleryItem extends Photo {
   caption: string;
+}
+
+export interface Review {
+  text: string;
+  /** 'ce' — отзыв на чеченском (нужно программам чтения с экрана). */
+  lang?: 'ce';
 }
 
 export interface TitledText {
@@ -110,6 +116,11 @@ export interface SiteConfig {
     title: string;
     lead: string;
     items: GalleryItem[];
+  };
+  reviews: {
+    title: string;
+    lead: string;
+    items: Review[];
   };
   faq: {
     title: string;

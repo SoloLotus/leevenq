@@ -39,7 +39,7 @@ export function Header() {
     >
       <div
         className={cn(
-          'shell flex items-center justify-between gap-6 transition-[height] duration-500 ease-(--ease-soft)',
+          'shell flex items-center justify-between gap-6 transition-[height] duration-500 ease-(--ease-soft) lg:max-[1099px]:gap-3',
           scrolled ? 'h-[72px]' : 'h-[88px] max-sm:h-[72px]',
         )}
       >
@@ -49,7 +49,7 @@ export function Header() {
         </a>
 
         <nav aria-label="Основная навигация" className="hidden lg:block">
-          <ul className="flex items-center gap-1 xl:gap-2">
+          <ul className="flex items-center min-[1100px]:gap-1 xl:gap-2">
             {site.navigation.map((item) => {
               const isActive = active === item.id;
               return (
@@ -58,7 +58,7 @@ export function Header() {
                     href={`#${item.id}`}
                     aria-current={isActive ? 'location' : undefined}
                     className={cn(
-                      'relative rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors duration-300',
+                      'relative rounded-full px-2 py-2 text-[0.9rem] font-medium whitespace-nowrap transition-colors duration-300 min-[1100px]:px-3.5',
                       isActive ? 'text-cocoa' : 'text-cocoa-soft hover:text-cocoa',
                     )}
                   >
@@ -66,7 +66,7 @@ export function Header() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'stitch absolute inset-x-3.5 -bottom-0.5 origin-left transition-transform duration-500 ease-(--ease-soft)',
+                        'stitch absolute inset-x-2 -bottom-0.5 origin-left transition-transform duration-500 ease-(--ease-soft) min-[1100px]:inset-x-3.5',
                         isActive ? 'scale-x-100' : 'scale-x-0',
                       )}
                     />
