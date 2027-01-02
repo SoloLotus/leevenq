@@ -35,7 +35,7 @@ export const site: SiteConfig = {
    * Адрес сайта после публикации — нужен для SEO (canonical, Open Graph,
    * sitemap). Сейчас это бесплатный адрес GitHub Pages.
    */
-  url: 'https://sololotus.github.io/leevenq',
+  url: 'https://leevenqschool.site',
 
   /** true — поисковики не показывают сайт, он доступен только по ссылке. */
   hideFromSearch: true,

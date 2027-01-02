@@ -2,7 +2,7 @@
 
 One-page website for a sewing school in Gudermes, Russia. The interface is in Russian.
 
-**Live site:** https://sololotus.github.io/leevenq/
+**Live site:** https://leevenqschool.site/
 
 ![Desktop view](docs/screenshots/desktop-hero.png)
 
