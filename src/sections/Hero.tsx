@@ -78,7 +78,7 @@ export function Hero() {
               >
                 <dt className="sr-only">{item.label}</dt>
                 <dd className="flex flex-col gap-1">
-                  <span className="font-serif text-[1.6rem] leading-none sm:text-[2rem]">
+                  <span className="font-serif text-[min(1.6rem,7vw)] leading-none sm:text-[2rem]">
                     {item.value}
                   </span>
                   <span className="text-[0.82rem] leading-snug text-cocoa-soft sm:text-sm">
