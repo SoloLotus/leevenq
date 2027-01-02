@@ -83,7 +83,7 @@ export function Hero() {
             )}
           >
             <SmartImage
-              photo={{ ...work, alt: '' }}
+              photo={work}
               eager
               sizes="(min-width: 1024px) 250px, (min-width: 640px) 23vw, 34vw"
               placeholderLabel={work.caption}
