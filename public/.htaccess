@@ -1,0 +1,26 @@
+# Настройки для обычного хостинга на Apache (Beget, Timeweb и т. п.).
+# HTTPS включайте переключателем в панели хостинга: свои правила перенаправления могут зациклиться.
+
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  # У скриптов, стилей и шрифтов в имени есть хеш — их можно хранить долго.
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 week"
+</IfModule>
