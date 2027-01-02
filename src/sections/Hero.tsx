@@ -34,12 +34,14 @@ export function Hero() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ivory to-transparent lg:hidden"
         />
-        <SmartImage
-          photo={hero.detailImage}
-          sizes="160px"
-          placeholderLabel="Работа с тканью"
-          className="absolute bottom-8 left-8 aspect-square w-36 animate-fade-up rounded-full border-[6px] border-ivory shadow-lift [animation-delay:500ms] max-lg:hidden"
-        />
+        <div className="absolute bottom-8 left-8 w-36 animate-fade-up [animation-delay:500ms] max-lg:hidden">
+          <SmartImage
+            photo={hero.detailImage}
+            sizes="160px"
+            placeholderLabel="Работа с тканью"
+            className="aspect-square rounded-full border-[6px] border-ivory shadow-lift"
+          />
+        </div>
       </div>
 
       <div className="shell pt-5 pb-12 sm:pt-10 lg:py-10">
