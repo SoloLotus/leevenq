@@ -6,7 +6,7 @@ const VARIANT_WIDTHS = [360, 480, 640, 800];
 export type ImageFormat = 'avif' | 'webp';
 
 /** Ширина главного фото на разных экранах — нужна и странице, и preload в <head>. */
-export const HERO_SIZES = '(min-width: 1024px) 40vw, (min-width: 640px) 460px, calc(100vw - 40px)';
+export const HERO_SIZES = '(min-width: 1024px) 50vw, 100vw';
 
 /** Фото школы из /public/images/school (готовятся командой `npm run images`). */
 export function photo(name: string, [width, height]: [number, number], alt: string): Photo {
