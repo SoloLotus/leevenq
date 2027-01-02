@@ -11,6 +11,8 @@ interface SmartImageProps {
   sizes?: string;
   /** Для первого экрана: грузить сразу и с высоким приоритетом. */
   priority?: boolean;
+  /** Грузить сразу, но без повышенного приоритета. */
+  eager?: boolean;
   /** Плавно проявлять после загрузки. false — показать, не дожидаясь JavaScript. */
   fade?: boolean;
   /** Подпись на заглушке, если фото нет или оно не загрузилось. */
@@ -36,6 +38,7 @@ export function SmartImage({
   photo,
   sizes = '100vw',
   priority = false,
+  eager = false,
   fade = true,
   placeholderLabel,
   className,
@@ -73,7 +76,7 @@ export function SmartImage({
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
-              loading={priority ? 'eager' : 'lazy'}
+              loading={priority || eager ? 'eager' : 'lazy'}
               decoding={priority ? 'sync' : 'async'}
               fetchPriority={priority ? 'high' : 'auto'}
               onLoad={() => setStatus('loaded')}
