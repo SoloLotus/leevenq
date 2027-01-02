@@ -60,7 +60,7 @@ export function Hero() {
           </p>
           <div
             data-has-cta
-            className="flex animate-fade-up flex-col gap-3 [animation-delay:240ms] max-sm:order-3 max-sm:animate-none sm:flex-row sm:items-center"
+            className="flex animate-fade-up flex-col gap-3 [animation-delay:240ms] max-sm:order-3 max-sm:animate-none sm:flex-row sm:flex-wrap sm:items-center"
           >
             <Button {...whatsappProps} size="lg" icon={<ArrowRight className="size-4" />}>
               {hero.cta}
